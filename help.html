@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TripletDesk — Student Annotator Manual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        --bg-canvas: #f8fafc;
+        --bg-card: #ffffff;
+        --bg-subtle: #f1f5f9;
+        --border: #e2e8f0;
+        --text-main: #0f172a;
+        --text-body: #334155;
+        --text-muted: #64748b;
+        --blue: #2563eb;
+        --blue-bg: #eff6ff;
+        --blue-border: #bfdbfe;
+        --emerald: #047857;
+        --amber-bg: #fffbeb;
+        --amber-border: #fde68a;
+        --amber-text: #78350f;
+        --red: #b91c1c;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background-color: var(--bg-canvas);
+        color: var(--text-body);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-display {
+        font-family: var(--font-display);
+        color: var(--text-main);
+        letter-spacing: -0.02em;
+      }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.86em;
+        background-color: var(--bg-subtle);
+        color: var(--text-main);
+        padding: 0.14em 0.42em;
+        border-radius: 0.3rem;
+        border: 1px solid var(--border);
+      }
+
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Header */
+      .topbar {
+        background-color: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        height: 3.5rem;
+        padding: 0 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+      }
+
+      .topbar-brand {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+      }
+
+      .brand-name {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--text-main);
+        text-decoration: none;
+      }
+
+      .brand-sub {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: var(--text-main);
+        border-radius: 0.5rem;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+
+      .back-link:hover {
+        background-color: #1e293b;
+        text-decoration: none;
+      }
+
+      /* Layout */
+      .shell {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 2rem;
+        align-items: start;
+      }
+
+      /* Sidebar TOC */
+      .toc {
+        position: sticky;
+        top: 5rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1.15rem;
+      }
+
+      .toc-title {
+        font-family: var(--font-display);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        margin: 0 0 0.75rem;
+      }
+
+      .toc ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .toc a {
+        display: block;
+        padding: 0.3rem 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--text-body);
+        border-radius: 0.375rem;
+      }
+
+      .toc a:hover {
+        background-color: var(--bg-subtle);
+        color: var(--text-main);
+        text-decoration: none;
+      }
+
+      .toc .toc-sub {
+        padding-left: 1.1rem;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      /* Main Content */
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1.75rem 2rem;
+      }
+
+      .hero h1 {
+        margin: 0 0 0.85rem;
+        font-size: 1.75rem;
+        line-height: 1.25;
+      }
+
+      .hero p:last-child {
+        margin-bottom: 0;
+      }
+
+      section.card h2 {
+        margin: 0 0 1rem;
+        padding-bottom: 0.65rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 1.25rem;
+      }
+
+      section.card h3 {
+        margin: 1.5rem 0 0.6rem;
+        font-size: 1.02rem;
+      }
+
+      section.card h4 {
+        margin: 1.25rem 0 0.5rem;
+        font-size: 0.92rem;
+        color: var(--text-main);
+      }
+
+      p {
+        margin: 0 0 0.85rem;
+        font-size: 0.95rem;
+      }
+
+      ul,
+      ol {
+        margin: 0 0 1rem;
+        padding-left: 1.35rem;
+        font-size: 0.95rem;
+      }
+
+      li {
+        margin-bottom: 0.45rem;
+      }
+
+      li > ul,
+      li > ol {
+        margin-top: 0.4rem;
+        margin-bottom: 0.4rem;
+      }
+
+      /* Callouts */
+      .callout {
+        margin: 1rem 0;
+        padding: 0.95rem 1.15rem;
+        border-radius: 0.625rem;
+        font-size: 0.9rem;
+        border: 1px solid var(--blue-border);
+        background-color: var(--blue-bg);
+        color: #1e3a8a;
+      }
+
+      .callout.amber {
+        border-color: var(--amber-border);
+        background-color: var(--amber-bg);
+        color: var(--amber-text);
+      }
+
+      .callout p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Tables */
+      .table-wrap {
+        overflow-x: auto;
+        margin: 0.85rem 0 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: 0.625rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.86rem;
+      }
+
+      th {
+        background-color: var(--bg-canvas);
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding: 0.65rem 0.9rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      td {
+        padding: 0.65rem 0.9rem;
+        border-bottom: 1px solid var(--bg-subtle);
+        vertical-align: top;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.1rem 0.45rem;
+        border-radius: 0.3rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .badge-red {
+        background-color: #fef2f2;
+        color: var(--red);
+        border: 1px solid #fecaca;
+      }
+
+      .badge-amber {
+        background-color: var(--amber-bg);
+        color: #b45309;
+        border: 1px solid var(--amber-border);
+      }
+
+      .badge-green {
+        background-color: #ecfdf5;
+        color: var(--emerald);
+        border: 1px solid #a7f3d0;
+      }
+
+      .ref-list li {
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 900px) {
+        .shell {
+          grid-template-columns: 1fr;
+          padding: 1.25rem 1rem 3rem;
+        }
+        .toc {
+          position: static;
+        }
+        .card {
+          padding: 1.25rem 1.2rem;
+        }
+      }
+
+      @media print {
+        .topbar,
+        .toc {
+          display: none;
+        }
+        .shell {
+          display: block;
+          padding: 0;
+        }
+        .card {
+          border: none;
+          padding: 0.5rem 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <a href="./" class="brand-name">TripletDesk</a>
+        <span class="brand-sub">Student Annotator Manual</span>
+      </div>
+      <a href="./" class="back-link">← Back to Workspace</a>
+    </header>
+
+    <div class="shell">
+      <nav class="toc" aria-label="Manual sections">
+        <p class="toc-title">On This Page</p>
+        <ol>
+          <li><a href="#four-big-ideas">1. Four Big Ideas</a></li>
+          <li><a href="#quick-start">2. Quick-Start Checklist</a></li>
+          <li><a href="#workflow">3. Step-by-Step Workflow</a></li>
+          <li><a class="toc-sub" href="#step-1">Step 1: Load a Source</a></li>
+          <li><a class="toc-sub" href="#step-2">Step 2: Tag &amp; Condition</a></li>
+          <li><a class="toc-sub" href="#step-3">Step 3: Create Factoids</a></li>
+          <li><a class="toc-sub" href="#step-4">Step 4: Resolve Entities</a></li>
+          <li><a class="toc-sub" href="#step-5">Step 5: Check Validation</a></li>
+          <li><a href="#exporting">4. Saving &amp; Exporting</a></li>
+          <li><a href="#common-mistakes">5. Common Mistakes</a></li>
+          <li><a href="#further-info">6. Further Info</a></li>
+        </ol>
+      </nav>
+
+      <main class="content">
+        <article class="card hero">
+          <h1>TripletDesk: Student Annotator Manual</h1>
+          <p>
+            Welcome to the project! Your job as an annotator is to help reconstruct
+            <strong>archaeological contexts in high-altitude environments</strong> (like
+            Chomolungma / Mt. Everest) from
+            <strong>non-archaeological historical sources</strong>—expedition diaries,
+            published memoirs, gear lists, newspaper articles, letters, and oral
+            histories.
+          </p>
+          <p>
+            Because we cannot easily excavate at 8,000 meters, these texts are our primary
+            evidence for
+            <strong
+              >what objects, camps, and bodies were on the mountain, what condition they
+              were in, who carried or left them, and what happened to them over
+              time.</strong
+            >
+          </p>
+          <p>
+            This manual explains both <strong>how to use TripletDesk</strong> and
+            <strong>why we annotate things the way we do</strong>, so your decisions stay
+            consistent even when texts are messy or contradictory.
+          </p>
+        </article>
+
+        <!-- Section 1 -->
+        <section id="four-big-ideas" class="card">
+          <h2>1. Four Big Ideas Before You Start</h2>
+          <p>Before you tag your first sentence, keep these four rules in mind:</p>
+          <ol>
+            <li>
+              <strong>You are recording <em>claims</em> (“Factoids”), not deciding absolute truth.</strong><br />
+              Historical sources exaggerate, misremember, and disagree. If Source A says
+              <em>“three oxygen cylinders were cached at Camp VIII”</em> and Source B says
+              <em>“no oxygen remained at Camp VIII,”</em>
+              <strong>do not pick a winner.</strong> Record both claims with their
+              witnesses, dates, and quotes.
+            </li>
+            <li>
+              <strong>Who <em>wrote</em> it ≠ who <em>annotated</em> it ≠ who <em>witnessed</em> it.</strong>
+              <ul>
+                <li><strong>Annotator:</strong> You! (Set your name or initials at the top right.)</li>
+                <li>
+                  <strong>Witness / Attributed To:</strong> The historical person or
+                  source making the claim (e.g., <em>Tenzing Norgay</em>, or
+                  <em>Capt. John Hunt</em>).
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>One real-world thing can have many names (and two different things can share one name).</strong><br />
+              <em>“South Col”</em> and <em>“the highest col”</em> are two
+              <strong>mentions</strong> of one <strong>Canonical Entity</strong>.
+              Conversely, <em>“Camp IV”</em> in 1953 and <em>“Camp IV”</em> in 1996 might
+              be two <em>different</em> physical camps that share the same label. We
+              resolve aliases together and keep homonyms apart.
+            </li>
+            <li>
+              <strong>Brokenness and change over time are central data.</strong><br />
+              In contemporary archaeology,
+              <strong>empty, frozen, crushed, abandoned, buried, and repurposed</strong>
+              objects tell us how people actually behaved under extreme stress. We record
+              <strong>Condition</strong> on each <em>mention</em> in a passage so a
+              tent’s 1953 <code>intact_functional</code> state isn’t erased when a 1960
+              account finds it <code>collapsed_destroyed</code>.
+            </li>
+          </ol>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="quick-start" class="card">
+          <h2>2. Quick-Start Checklist (Every Session)</h2>
+          <ol>
+            <li>
+              <strong>Set your Annotator ID:</strong> On the
+              <strong><code>Annotate</code></strong> tab, look at the top right and type
+              your initials or handle into <strong><code>Annotator:</code></strong> (for
+              example, <code>jsmith</code>).
+            </li>
+            <li>
+              <strong>Check for a yellow backup banner:</strong> If you migrated an older
+              v2 workspace and see a yellow migration bar, review any duplicate entities
+              first before clicking
+              <strong><code>Confirm v3 &amp; Clear v2 Backup</code></strong>.
+            </li>
+            <li>
+              <strong>Back up at the end of every session:</strong> TripletDesk stores
+              your work locally inside your browser (not on a cloud server). Before
+              closing down for the day—or before switching computers—click
+              <strong><code>Export Data</code></strong> →
+              <strong><code>Workspace Bundle (.json)</code></strong> →
+              <strong><code>Download</code></strong> and save a copy to your project
+              folder.
+            </li>
+          </ol>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="workflow" class="card">
+          <h2>3. Step-by-Step Workflow</h2>
+
+          <h3 id="step-1">Step 1: Load a Source Document (<code>Annotate</code> Tab)</h3>
+          <ol>
+            <li>
+              Click <strong><code>Add .txt / .md</code></strong> to upload a transcript
+              or text file, or click <strong><code>New Note</code></strong> to paste text
+              directly.
+              <ul>
+                <li>
+                  <em>Note:</em> Loading a new file <strong>adds</strong> it to your
+                  workspace dropdown; it does <strong>not</strong> erase your other
+                  documents.
+                </li>
+              </ul>
+            </li>
+            <li>
+              Fill out the <strong>Source Metadata Bar</strong> right below the top
+              controls:
+              <ul>
+                <li>
+                  <strong>Title:</strong> Clear short title (e.g.,
+                  <em>Hunt 1953 Diary — May 26</em>).
+                </li>
+                <li>
+                  <strong>Author / narrator:</strong> Who wrote or spoke this source.
+                </li>
+                <li>
+                  <strong>Source date:</strong> When the document was written/published
+                  (e.g., <code>1953-05-26</code> or <code>c. 1933</code>).
+                </li>
+                <li>
+                  <strong>Source kind:</strong> Pick the closest match
+                  (<code>diary_or_log</code>, <code>published_memoir</code>,
+                  <code>oral_history</code>, <code>press_report</code>,
+                  <code>logistics_manifest</code>, <code>medical_or_scientific</code>,
+                  <code>correspondence</code>, <code>photo_or_map_caption</code>,
+                  <code>secondary_synthesis</code>, or <code>other</code>).
+                </li>
+                <li>
+                  <strong>Default epistemic stance:</strong>
+                  <ul>
+                    <li>
+                      <code>Firsthand observation</code> — eyewitness writing about what
+                      they directly saw/did.
+                    </li>
+                    <li>
+                      <code>Administrative / logistics</code> — gear manifests, inventory
+                      lists, radio logs.
+                    </li>
+                    <li>
+                      <code>Secondhand / hearsay</code> — reporting what
+                      <em>someone else</em> said or rumored.
+                    </li>
+                    <li>
+                      <code>Retrospective account</code> — memoirs/interviews recorded
+                      years later.
+                    </li>
+                    <li><code>Unspecified</code> — when you aren’t sure yet.</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="callout amber">
+            <p>
+              <strong>Need to fix a typo in the text?</strong> Click
+              <strong><code>Edit Text</code></strong>, make your correction, and click
+              <strong><code>Save &amp; Re-Anchor</code></strong>. TripletDesk
+              automatically checks the words surrounding every tag so annotations move
+              cleanly to their new position. If a phrase appears twice and TripletDesk
+              isn’t sure which one you meant, a yellow <strong>Ambiguous</strong> alert
+              will appear—simply click the passage button you intended.
+            </p>
+          </div>
+
+          <h3 id="step-2">Step 2: Tag Entities &amp; Record Their Condition</h3>
+          <ol>
+            <li>
+              <strong>Highlight or double-click</strong> any meaningful phrase in the
+              <strong>Source Document</strong> (you can also highlight a smaller phrase
+              inside an already-tagged phrase—for example, <code>"South Col"</code> inside
+              <code>"Camp VIII on the South Col"</code>).
+            </li>
+            <li>
+              A <strong>blue floating bar</strong> pops up at the bottom of your screen:
+              <ul>
+                <li>
+                  <strong>First, set <code>Condition</code> (if the passage mentions one):</strong><br />
+                  Leave as <code>Unspecified</code> if the text says nothing about
+                  physical state, or choose:
+                  <ul>
+                    <li>
+                      <code>Intact / Functional</code> · <code>Full / Stocked</code> ·
+                      <code>Depleted / Empty</code>
+                    </li>
+                    <li>
+                      <code>Damaged / Worn</code> · <code>Broken / Failed</code> ·
+                      <code>Collapsed / Destroyed</code>
+                    </li>
+                    <li>
+                      <code>Abandoned / Discarded</code> · <code>Cached / Stashed</code> ·
+                      <code>Repurposed / Modified</code>
+                    </li>
+                    <li>
+                      <code>Buried / Frozen</code> · <code>Scattered / Displaced</code> ·
+                      <code>Removed / Recovered</code>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Second, check if this entity <em>already</em> exists:</strong><br />
+                  Look at <strong><code>Resolve to existing canonical entity</code></strong>
+                  and type a few letters. If <code>"the ridge camp"</code> refers to the
+                  <code>"Camp VIII"</code> you already tagged earlier (even in another
+                  document!), click <code>Camp VIII</code> instead of making a duplicate.
+                  TripletDesk will automatically save <code>"the ridge camp"</code> as an
+                  alias of <code>Camp VIII</code>.
+                </li>
+                <li>
+                  <strong>Otherwise, create a new Canonical Entity:</strong><br />
+                  Click one of the 17 <strong>Entity Type</strong> buttons.
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <h4>Entity Type Cheat-Sheet (Tricky Distinctions)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>If the text mentions…</th>
+                  <th>Choose this Type</th>
+                  <th>Why?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>An individual climber, guide, or journalist</td>
+                  <td><code>person</code></td>
+                  <td>Individual living or historical actor.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>"the Sherpas"</code>, <code>"icefall doctors"</code>,
+                    <code>"support team"</code>
+                  </td>
+                  <td><code>labor_group</code></td>
+                  <td>
+                    Keeps collective labor teams visible instead of erasing them into a
+                    single leader.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Alpine Club, expedition committee, newspaper</td>
+                  <td><code>organization</code></td>
+                  <td>Institutional bodies and sponsors.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>"Camp VIII"</code>, <code>"Advance Base Camp"</code>,
+                    <code>"bivouac"</code>
+                  </td>
+                  <td><code>camp</code></td>
+                  <td>Specific occupation or staging sites.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>"South Col"</code>, <code>"Western Cwm"</code>,
+                    <code>"Khumbu Glacier"</code>
+                  </td>
+                  <td><code>location</code></td>
+                  <td>Natural landforms and geographic places.</td>
+                </tr>
+                <tr>
+                  <td><code>"Geneva Spur route"</code>, <code>"Southeast Ridge"</code></td>
+                  <td><code>route</code></td>
+                  <td>Named climbing lines or trails.</td>
+                </tr>
+                <tr>
+                  <td>Fixed ropes, ladders, bridges, anchors, huts</td>
+                  <td><code>infrastructure</code></td>
+                  <td>Built or installed semi-permanent structures.</td>
+                </tr>
+                <tr>
+                  <td>Oxygen bottles, tents, stoves, crampons, radios</td>
+                  <td><code>materiel</code></td>
+                  <td>Portable gear and equipment.</td>
+                </tr>
+                <tr>
+                  <td>Rations, tea, chocolate, kerosene, cooking fuel</td>
+                  <td><code>food</code></td>
+                  <td>Consumables and fuel provisions.</td>
+                </tr>
+                <tr>
+                  <td>Empty wrappers, scrap metal, human waste, trash</td>
+                  <td><code>waste_or_refuse</code></td>
+                  <td>Items explicitly framed as refuse or debris scatters.</td>
+                </tr>
+                <tr>
+                  <td>Deceased climber bodies or burial remains</td>
+                  <td><code>human_remains</code></td>
+                  <td>Biological remains—kept separate from living <code>person</code> actors.</td>
+                </tr>
+                <tr>
+                  <td>Memorial cairns, plaques, chortens, markers</td>
+                  <td><code>memorial</code></td>
+                  <td>Built commemorative monuments (separate from <code>human_remains</code>).</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>"7,900 meters"</code>, <code>"14 cylinders"</code>,
+                    <code>"-30°C"</code>
+                  </td>
+                  <td><code>measurement</code></td>
+                  <td>Quantities, elevations, weights, temperatures.</td>
+                </tr>
+                <tr>
+                  <td>Blizzard, gale, avalanche, serac fall, crevasse</td>
+                  <td><code>environmental_condition</code></td>
+                  <td>Weather and physical mountain hazards.</td>
+                </tr>
+                <tr>
+                  <td>Frostbite, snow blindness, HAPE, exhaustion</td>
+                  <td><code>medical_condition</code></td>
+                  <td>Physical/medical trauma or illness.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>"May 26, 1953"</code>, <code>"1924"</code>,
+                    <code>"Earlier"</code>
+                  </td>
+                  <td><code>date</code></td>
+                  <td>Explicit dates, years, or relative time words.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Adding Condition Notes or Manual Entities</h4>
+          <ul>
+            <li>
+              <strong>Adding a detail note:</strong> On the right-hand
+              <strong>Document Mentions</strong> panel, click the small pencil icon
+              (<code>✎</code>) on any chip to update its <code>Condition</code> or type
+              a short <strong><code>Condition note</code></strong> (e.g.,
+              <code>"valve iced shut"</code>, <code>"spliced into fixed line"</code>).
+            </li>
+            <li>
+              <strong>Entity not in the text?</strong> Use the form at the bottom of
+              <strong>Document Mentions</strong>
+              (<code>Add unanchored/manual phrase...</code>) to add an implied entity
+              without a highlight. You can still link manual entities into factoids.
+            </li>
+          </ul>
+
+          <h3 id="step-3">Step 3: Connect Two Entities into a Factoid</h3>
+          <ol>
+            <li>
+              <strong>Drag</strong> a Subject entity chip (either in the document text or
+              in the right-hand palette) and <strong>drop</strong> it onto an Object
+              entity chip. <em>(Or <strong>click</strong> Subject, then <strong>click</strong> Object.)</em>
+            </li>
+            <li>
+              The <strong>Record Factoid Assertion</strong> window opens. Fill it out top
+              to bottom:
+              <ul>
+                <li>
+                  <strong>Subject ↔ Object:</strong> Double-check direction! Use the
+                  <strong><code>⇄</code> Swap</strong> button if you dragged backwards
+                  (e.g., <code>Camp VIII → established → Tenzing</code> should be swapped
+                  to <code>Tenzing → established → Camp VIII</code>).
+                </li>
+                <li>
+                  <strong>Predicate:</strong> Start typing or pick from the list.
+                  <ul>
+                    <li>
+                      <strong><span class="badge badge-green">Schema match</span>:</strong>
+                      Recommended predicate for those two entity types.
+                    </li>
+                    <li>
+                      <strong>Yellow warning (“Similar existing predicate found”):</strong>
+                      Stop and reuse the existing term! Never create
+                      <code>located_in</code> or <code>situated at</code> when
+                      <code>located in</code> already exists—synonym sprawl breaks graph
+                      analysis.
+                    </li>
+                    <li>
+                      If you genuinely need a new relation, check
+                      <strong><code>Add rule (...) to Schema</code></strong> (or discuss
+                      with your project lead first).
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Polarity:</strong>
+                  <ul>
+                    <li>
+                      <strong><code>Affirmed</code>:</strong> The source states this is
+                      true/happened.
+                    </li>
+                    <li>
+                      <strong><code>Denied</code>:</strong> The source explicitly states
+                      this did <em>not</em> happen or was <em>absent</em> (e.g.,
+                      <em>"No oxygen cylinders were cached at Camp VIII"</em> →
+                      <code>oxygen cylinders — cached at → Camp VIII</code> marked
+                      <strong><code>Denied</code></strong>).
+                    </li>
+                    <li>
+                      <strong><code>Uncertain</code>:</strong> Hedged, rumored, or
+                      speculative (<em>"possibly reached the col"</em>,
+                      <em>"reputedly abandoned"</em>).
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Witness / Attributed To:</strong> Defaults to the document’s
+                  author. <strong>Change this</strong> if the text is quoting someone else
+                  (e.g., if Hunt’s book says
+                  <em>"Tenzing reported that the tent was torn"</em>, set
+                  <code>Attributed To</code> to <code>Tenzing Norgay</code>).
+                </li>
+                <li>
+                  <strong>Claimed Time &amp; ISO Dates (<code>Start</code> / <code>End</code>):</strong>
+                  <ul>
+                    <li>
+                      <strong>Claimed Time (Text):</strong> Human-readable timing from the
+                      passage (e.g., <code>"Week 2, May 1953"</code> or
+                      <code>"earlier that morning"</code>).
+                    </li>
+                    <li>
+                      <strong>ISO Start / End (<code>YYYY</code>, <code>YYYY-MM</code>, or <code>YYYY-MM-DD</code>):</strong>
+                      <strong>Fill this in whenever you know the approximate calendar window.</strong>
+                      If a tent is recorded at <code>Camp III</code> from
+                      <code>1953-05-01</code> to <code>1953-05-07</code> and at
+                      <code>Camp IV</code> from <code>1953-05-08</code> to
+                      <code>1953-05-14</code>, ISO dates tell TripletDesk that
+                      <strong>the tent moved</strong>—not that the sources contradict
+                      each other!
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Verbatim Quote:</strong> TripletDesk automatically extracts the
+                  sentence(s) covering both entities (smart enough not to cut off at
+                  <code>"Mt."</code>, <code>"Capt."</code>, or <code>"27,000 ft."</code>).
+                  Only trim or edit if the auto-quote grabbed an unrelated neighboring
+                  clause.
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <h3 id="step-4">Step 4: Clean Up &amp; Resolve Entities (<code>Entities</code> Tab)</h3>
+          <p>Visit the <strong><code>Entities</code></strong> tab periodically to keep your corpus clean:</p>
+          <ul>
+            <li>
+              <strong>Merge duplicates:</strong> Check the boxes next to two or more
+              entries that refer to the same real-world thing (for instance,
+              <code>"Tenzing"</code> and <code>"Tenzing Norgay"</code>, or items listed
+              under <strong>Suggested Duplicate Entity Merges</strong>) and click
+              <strong><code>Merge</code></strong>. All aliases, mentions, and factoids
+              combine automatically.
+            </li>
+            <li>
+              <strong>Made a mistake merging?</strong> Click the
+              <strong><code>Undo</code></strong> button in the amber top strip
+              immediately, <strong>or</strong> open the entity in the right-hand
+              inspector, find the mis-assigned mention in
+              <strong>Observed States &amp; Mentions Across Sources</strong>, and click
+              <strong><code>Split</code></strong> to break it back out into its own
+              canonical entity (essential for homonyms like two different
+              <code>"Camp IV"</code>s in different decades!).
+            </li>
+            <li>
+              <strong>Browse by condition:</strong> Use the
+              <strong><code>All conditions</code></strong> filter to inspect every
+              <code>broken_failed</code>, <code>abandoned_discarded</code>, or
+              <code>repurposed_modified</code> item across your entire corpus.
+            </li>
+          </ul>
+
+          <h3 id="step-5">Step 5: Check Your Work (<code>Validation</code> Tab)</h3>
+          <p>
+            Before finishing a document or exporting data, open
+            <strong><code>Validation</code></strong> and clear any red or amber issues:
+          </p>
+          <ol>
+            <li>
+              <strong>Anchor Integrity Alerts:</strong> Fix any
+              <code>ambiguous</code> or <code>broken</code> quotes caused by text edits.
+            </li>
+            <li>
+              <strong>Predicate Consolidation Suggestions:</strong> If you accidentally
+              created a near-duplicate predicate (<code>carried up</code> vs.
+              <code>carried</code>), click <strong><code>Merge</code></strong> to
+              standardize it.
+            </li>
+            <li>
+              <strong>Audit Table Filters:</strong> Filter by
+              <strong><code>Violations</code></strong> (<code>Type mismatch</code>) or
+              <strong><code>Unregistered</code></strong> predicates:
+              <ul>
+                <li>
+                  Click a suggested blue <strong><code>Use &lt;predicate&gt;</code></strong>
+                  button to fix a wrong predicate, click <strong><code>✎</code></strong>
+                  to swap Subject/Object or edit, or click
+                  <strong><code>Add Rule</code></strong> if the schema legitimately needs
+                  that connection.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Source Contradictions &amp; Disputes:</strong>
+              <ul>
+                <li>
+                  <span class="badge badge-red">CONTRADICTION</span> One source
+                  <em>affirms</em> and another <em>denies</em> the same claim (or asserts
+                  two different locations at overlapping dates).
+                </li>
+                <li>
+                  <span class="badge badge-amber">DISPUTE</span> One source
+                  <em>affirms</em> (or <em>denies</em>) while another is
+                  <em>uncertain</em>.
+                </li>
+                <li>
+                  <strong>Action:</strong> Verify you entered the polarities and ISO dates
+                  accurately—<strong>do not delete valid opposing testimony!</strong> If
+                  the two claims actually happened on different weeks or years, add ISO
+                  <code>Start</code>/<code>End</code> dates to each factoid and the false
+                  conflict will disappear automatically.
+                </li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="exporting" class="card">
+          <h2>4. Saving, Backing Up &amp; Exporting (<code>Export Data</code>)</h2>
+          <p>
+            Click <strong><code>Export Data</code></strong> in the top-right header
+            whenever you need to back up or share your work:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Export Tab</th>
+                  <th>When to Use It</th>
+                  <th>Important Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Workspace Bundle (<code>.json</code>)</strong></td>
+                  <td>
+                    <strong>Daily backups</strong> or handing work to a
+                    supervisor/teammate.
+                  </td>
+                  <td>
+                    Lossless! Saves all documents, mentions, conditions, aliases, schema,
+                    and factoids. Re-import via <code>Import .json</code> on the
+                    <code>Annotate</code> tab.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Factoids JSONL (<code>.jsonl</code>)</strong></td>
+                  <td>Downstream Python / SQLite / network analysis.</td>
+                  <td>
+                    One complete factoid per line with quotes, witnesses, stances, and
+                    verification flags.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>JSON-LD (<code>CRM/FPO</code>)</strong></td>
+                  <td>Linked Open Data / semantic web repositories.</td>
+                  <td>
+                    Maps entities and factoids to CIDOC-CRM (<code>E13</code>,
+                    <code>E20</code>, <code>E21</code>, <code>E22</code>,
+                    <code>E53</code>, <code>E55</code>, <code>E39</code>,
+                    <code>E31</code>) and FPO with separate queryable polarity &amp; quote
+                    fields.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>AmpliGraph CSV (<code>.csv</code>)</strong></td>
+                  <td>Training Knowledge Graph Embeddings (KGE).</td>
+                  <td>See projection rules below.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Why AmpliGraph CSV Has Extra Controls</h3>
+          <p>
+            Machine learning embedding models assume every row in a flat CSV is a
+            <strong>true positive fact</strong>.
+          </p>
+          <ul>
+            <li>
+              In <strong><code>Flat Canonical</code> mode</strong>, TripletDesk
+              <strong>never exports <code>Denied</code> claims</strong> (otherwise the
+              model would learn that absent gear was present!) and excludes
+              <code>Uncertain</code> claims by default.
+            </li>
+            <li>
+              If you <em>want</em> embeddings to learn from negations and uncertainty,
+              switch to <strong><code>Polarity-Qualified</code> mode</strong>, which
+              automatically includes all polarities as <code>affirmed::predicate</code>,
+              <code>denied::predicate</code>, and <code>uncertain::predicate</code>.
+            </li>
+            <li>
+              You can also filter by <strong>Document</strong>,
+              <strong>Epistemic Stance</strong>, or <strong>Date</strong> to compare
+              different viewpoints (for example, training one embedding on
+              <em>logistics/firsthand</em> logs and another on <em>memoirs/press</em>).
+            </li>
+            <li>
+              If you check <strong><code>Project observed entity conditions</code></strong>,
+              TripletDesk emits <code>(entity, "has condition", condition)</code> rows
+              strictly from your filtered documents and warns you that condition
+              chronology is flattened in a static CSV.
+            </li>
+          </ul>
+        </section>
+
+        <!-- Section 5 -->
+        <section id="common-mistakes" class="card">
+          <h2>5. Common Mistakes to Avoid</h2>
+          <ul>
+            <li>
+              <strong>Mistake 1: Tagging a whole clause as one entity.</strong><br />
+              Tag <code>"Tenzing Norgay"</code> (<code>person</code>) and
+              <code>"Camp VIII"</code> (<code>camp</code>) separately—don’t tag
+              <code>"Tenzing Norgay established Camp VIII"</code> as one giant entity.
+            </li>
+            <li>
+              <strong>Mistake 2: Leaving <code>Attributed To</code> blank or wrong on quoted speech.</strong><br />
+              If a journalist writes <em>"Sherpa X claimed the cache was empty,"</em> the
+              witness is <strong>Sherpa X</strong> (and stance is
+              <code>secondhand_or_hearsay</code>), not just the journalist.
+            </li>
+            <li>
+              <strong>Mistake 3: Putting <code>Denied</code> claims in <code>Affirmed</code> with a negative predicate like <code>"did not find"</code>.</strong><br />
+              Keep the predicate positive (<code>cached at</code>, <code>carried</code>,
+              <code>located in</code>, <code>recovered</code>) and set
+              <strong>Polarity = <code>Denied</code></strong>. That way, TripletDesk can
+              automatically detect contradictions against sources that <em>affirm</em> the
+              same predicate!
+            </li>
+            <li>
+              <strong>Mistake 4: Creating a new Canonical Entity for every mention of <code>"South Col"</code>.</strong><br />
+              Always check
+              <strong><code>Resolve to existing canonical entity</code></strong> in the
+              floating bar first.
+            </li>
+            <li>
+              <strong>Mistake 5: Forgetting ISO dates when an object or camp moves.</strong><br />
+              If an expedition moves tents or gear from Camp II to Camp III over two
+              weeks, add <code>ISO Start</code> and <code>ISO End</code> dates so the
+              Validation tab recognizes <strong>movement</strong> instead of flagging a
+              <strong>contradiction</strong>.
+            </li>
+          </ul>
+        </section>
+
+        <!-- Section 6 -->
+        <section id="further-info" class="card">
+          <h2>6. Further Info: Factoids, AmpliGraph &amp; Archaeological Knowledge Graphs</h2>
+          <p>
+            If you are curious about the research traditions and computational methods
+            behind TripletDesk, these concepts and readings explain how your annotations
+            connect to the bigger picture.
+          </p>
+
+          <h3>A. Factoids &amp; Source-Centered Historical Modeling</h3>
+          <ul>
+            <li>
+              <strong>What is a factoid?</strong> Originally developed by digital
+              humanists at King’s College London (for projects like the
+              <em>Prosopography of Anglo-Saxon England</em> and
+              <em>The People of Medieval Scotland</em>), a <strong>factoid</strong> is a
+              structured assertion representing a <em>spot in a source</em> that says
+              something about people, places, or things. Rather than forcing historians to
+              resolve every disagreement up front into one “official” story, the factoid
+              approach binds every claim to its witness and source so competing
+              interpretations stay transparent.
+            </li>
+            <li>
+              <strong>Why it matters for textual/historical archaeology:</strong>
+              Non-archaeological texts are partial and uneven. Reifying claims as factoids
+              prevents “triplet soup”—mixing rumors, retrospective memoirs, and primary
+              inventories into one undifferentiated bucket—and lets researchers query
+              <em>who claimed what, when, and on what authority</em>.
+            </li>
+            <li>
+              <strong>Key Readings:</strong>
+              <ul class="ref-list">
+                <li>
+                  King’s College London, <em>Factoid Prosopography</em> (About &amp; Ontology):
+                  <a
+                    href="https://www.kcl.ac.uk/factoid-prosopography/about"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://www.kcl.ac.uk/factoid-prosopography/about</a
+                  >
+                  and
+                  <a
+                    href="https://www.kcl.ac.uk/factoid-prosopography/ontology"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://www.kcl.ac.uk/factoid-prosopography/ontology</a
+                  >
+                </li>
+                <li>
+                  Michele Pasin &amp; John Bradley (2015),
+                  <em>"Factoid-Based Prosopography and Computer Ontologies: Towards an Integrated Approach"</em>,
+                  <em>Digital Scholarship in the Humanities</em> 30(1): 86–97 (<a
+                    href="https://doi.org/10.1093/llc/fqt037"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.1093/llc/fqt037</a
+                  >)
+                </li>
+                <li>
+                  William J. Turkel (2026),
+                  <em>"Knowledge Graphs, Semantic Search, and Factoids" (Parts 1 &amp; 2)</em>:
+                  <ul>
+                    <li>
+                      Part 1:
+                      <a
+                        href="https://williamjturkel.net/autonomous-history-hacks/posts/20261220-knowledge-graphs-semantic-search-and-factoids-part-1.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >https://williamjturkel.net/autonomous-history-hacks/posts/20261220-knowledge-graphs-semantic-search-and-factoids-part-1.html</a
+                      >
+                    </li>
+                    <li>
+                      Part 2:
+                      <a
+                        href="https://williamjturkel.net/autonomous-history-hacks/posts/20261221-knowledge-graphs-semantic-search-and-factoids-part-2.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >https://williamjturkel.net/autonomous-history-hacks/posts/20261221-knowledge-graphs-semantic-search-and-factoids-part-2.html</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>B. Knowledge Graphs &amp; Ontologies in Archaeology</h3>
+          <ul>
+            <li>
+              <strong>What is a Knowledge Graph?</strong> A knowledge graph represents
+              information as a directed, labeled network of <strong>entities</strong>
+              (nodes) and <strong>relationships</strong> (edges), governed by an
+              <strong>ontology</strong> (a shared rulebook defining what types of things
+              exist and how they can connect).
+            </li>
+            <li>
+              <strong>Why Archaeology Needs Ontologies (CIDOC-CRM &amp; CRMarchaeo):</strong>
+              Archaeological interpretation depends on <em>context</em>—where an object
+              lay, what deposit surrounded it, what natural or human event disturbed it,
+              and how it was documented.
+              <ul>
+                <li>
+                  <strong>CIDOC-CRM</strong> is the international ISO standard ontology for
+                  cultural heritage, built around <em>events</em>, <em>actors</em>,
+                  <em>places</em>, and <em>observations</em> rather than isolated object
+                  catalogs.
+                </li>
+                <li>
+                  <strong>CRMarchaeo</strong> extends CIDOC-CRM specifically for
+                  stratigraphic formation, excavation, and physical modification processes
+                  (similar to a formal semantic version of a Harris Matrix).
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Contemporary Archaeology of “Impossible” Places:</strong> Projects
+              like <em>The Archaeology Impossible Project</em> (<a
+                href="https://archaeologyimpossible.github.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://archaeologyimpossible.github.io</a
+              >) adapt space-archaeology and contemporary-archaeology methods to extreme
+              environments like Chomolungma. We treat historical texts, logistics, and
+              discarded materiel as an archaeological assemblage revealing human
+              adaptation under duress, brokenness, and labor inequalities.
+            </li>
+            <li>
+              <strong>Key Readings:</strong>
+              <ul class="ref-list">
+                <li>
+                  <em>The Archaeology Impossible Project</em>:
+                  <a
+                    href="https://archaeologyimpossible.github.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://archaeologyimpossible.github.io</a
+                  >
+                </li>
+                <li>
+                  CIDOC-CRM &amp; CRMarchaeo Specifications (ICS-FORTH / CIDOC CRM SIG):
+                  <a
+                    href="https://cidoc-crm.org/sites/default/files/cidoc_crm_version_7.1.3.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >CIDOC-CRM v7.1.3</a
+                  >
+                  and
+                  <a
+                    href="https://cidoc-crm.org/sites/default/files/CRMarchaeo_v2.1.1%28site%29.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >CRMarchaeo v2.1.1</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>C. AmpliGraph &amp; Knowledge Graph Embeddings (KGE)</h3>
+          <ul>
+            <li>
+              <strong>What is AmpliGraph?</strong> Created by Luca Costabello and
+              colleagues at Accenture Labs Dublin, <strong>AmpliGraph</strong> is an
+              open-source Python library (built on TensorFlow) for
+              <strong>Knowledge Graph Embeddings (KGE)</strong>.
+            </li>
+            <li>
+              <strong>How KGE Works (in plain language):</strong> AmpliGraph takes a
+              3-column CSV of <code>(subject, predicate, object)</code> statements and
+              trains a machine-learning model (such as <code>TransE</code>,
+              <code>DistMult</code>, <code>ComplEx</code>, <code>HolE</code>, or
+              <code>RotatE</code>) that maps every entity and relation into a
+              high-dimensional geometric space. Entities that play structurally similar
+              roles sit near one another, allowing researchers to:
+              <ul>
+                <li>
+                  <strong>Predict missing links</strong> (e.g., suggesting unrecorded
+                  connections between camps, actors, and gear),
+                </li>
+                <li>
+                  <strong>Cluster entities</strong> by latent structural behavior, and
+                </li>
+                <li>
+                  <strong>Spot structural anomalies or near-duplicates</strong> across
+                  large corpora.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>AmpliGraph in Archaeology &amp; Heritage Research:</strong> In
+              <em>The New Organigram Project</em>, digital archaeologists
+              <strong>Graham et al.</strong> used AmpliGraph on statements extracted from
+              newspapers, auction catalogs, and public leaks to model networks in the
+              illicit antiquities trade and surface hidden provenance patterns. That same
+              workflow—careful textual extraction → disciplined schema → clean KGE
+              projections—is what we're doing here.
+            </li>
+            <li>
+              <strong>Key Readings:</strong>
+              <ul class="ref-list">
+                <li>
+                  AmpliGraph Documentation &amp; Repository:
+                  <a
+                    href="https://docs.ampligraph.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://docs.ampligraph.org</a
+                  >
+                  (<a
+                    href="https://doi.org/10.5281/zenodo.2595043"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.5281/zenodo.2595043</a
+                  >)
+                </li>
+                <li>
+                  Donna Yates &amp; Shawn Graham (2023),
+                  <em>"Reputation laundering and museum collections: patterns, priorities, provenance, and hidden crime"</em>,
+                  <em>International Journal of Heritage Studies</em> (method section
+                  detailing <em>The New Organigram Project</em> and AmpliGraph):
+                  <a
+                    href="https://www.tandfonline.com/doi/full/10.1080/13527258.2023.2284740"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://www.tandfonline.com/doi/full/10.1080/13527258.2023.2284740</a
+                  >
+                </li>
+                <li>
+                  Shawn Graham, Yates D, El-Roby A, Brousseau C, Ellens J, McDermott C.
+                  <em>"Relationship Prediction in a Knowledge Graph Embedding Model of the Illicit Antiquities Trade"</em>.
+                  <em>Advances in Archaeological Practice</em>. 2023;11(2):126–138.
+                  <a
+                    href="https://doi.org/10.1017/aap.2023.1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.1017/aap.2023.1</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
